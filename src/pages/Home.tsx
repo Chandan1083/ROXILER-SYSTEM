@@ -63,7 +63,7 @@ const Home: React.FC = () => {
           className="bg-green-500 text-white px-6 py-3 rounded-lg shadow-md hover:bg-green-600 transition"
         >
           View All Products
-        </button>
+        </button> 
       </main>
     </div>
   );
