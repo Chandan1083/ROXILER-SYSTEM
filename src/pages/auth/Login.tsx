@@ -22,14 +22,17 @@ const Login: React.FC = () => {
       const data = await res.json();
 
       if (res.ok) {
-        // ✅ Redirect based on role
-        if (data.user.role === "admin") {
-          navigate("/admin/dashboard");
-        } else if (data.user.role === "store") {
-          navigate("/store/dashboard");
-        } else {
-          navigate("/profile");
-        }
+        // ✅ Save user info to localStorage for Navbar
+        localStorage.setItem(
+          "authUser",
+          JSON.stringify({
+            name: data.user.name || data.user.email, // fallback if name not returned
+            role: data.user.role,
+          })
+        );
+
+        // ✅ Redirect to Home page with updated navbar
+        navigate("/");
       } else {
         setError(data.message || "❌ Login failed");
       }

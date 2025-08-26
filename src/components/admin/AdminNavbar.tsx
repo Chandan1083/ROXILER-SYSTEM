@@ -15,7 +15,11 @@ const AdminNavbar: React.FC = () => {
   return (
     <nav className="bg-indigo-700 text-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-        <h1 className="text-xl font-bold">Admin Dashboard</h1>
+        
+        {/* ✅ Brand Name linked to Home */}
+        <Link to="/" className="text-xl font-bold hover:text-gray-200">
+          EcomStore
+        </Link>
 
         {/* Menu Icon */}
         <button

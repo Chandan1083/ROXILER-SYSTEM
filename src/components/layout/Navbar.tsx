@@ -1,45 +1,48 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext"; // adjust path
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 const Navbar: React.FC = () => {
-  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const [user, setUser] = useState<{ name: string; role: string } | null>(null);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("authUser");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("authUser");
+    setUser(null);
+    navigate("/login");
+  };
 
   return (
-    <nav className="bg-blue-600 text-white p-4">
-      <div className="container mx-auto flex justify-between items-center">
-        {/* Left Side */}
-        <div className="flex items-center space-x-6">
-          <Link to="/" className="text-xl font-bold">
-            MyApp
-          </Link>
-          <Link to="/">Home</Link>
-        </div>
+    <nav className="flex justify-between items-center px-6 py-4 bg-white shadow-md">
+      <h1 className="text-2xl font-bold text-green-600">E-Commerce</h1>
+      <div className="flex items-center gap-6">
+        <Link to="/" className="text-gray-700 hover:text-green-600">Home</Link>
+        <Link to="/categories" className="text-gray-700 hover:text-green-600">Categories</Link>
 
-        {/* Right Side */}
-        <div className="flex items-center space-x-6">
-          {!user ? (
-            // If not logged in → show Login & Register
-            <>
-              <Link to="/login">Login</Link>
-              <Link to="/register">Register</Link>
-            </>
-          ) : (
-            // If logged in → show Profile & Cart
-            <>
-              <span className="font-medium">
-                Hi, {user.firstName} {user.lastName}
-              </span>
-              <Link to="/cart">Cart</Link>
-              <button
-                onClick={logout}
-                className="bg-red-500 px-3 py-1 rounded hover:bg-red-600"
-              >
-                Logout
-              </button>
-            </>
-          )}
-        </div>
+        {user ? (
+          <div className="flex items-center gap-4">
+            <span className="font-semibold text-gray-800 flex items-center gap-2">
+              👤 {user.name}
+            </span>
+            <button
+              onClick={handleLogout}
+              className="bg-red-500 text-white px-3 py-1 rounded-md hover:bg-red-600 transition"
+            >
+              Logout
+            </button>
+          </div>
+        ) : (
+          <>
+            <Link to="/login" className="text-gray-700 hover:text-green-600">Login</Link>
+            <Link to="/register" className="text-gray-700 hover:text-green-600">Signup</Link>
+          </>
+        )}
       </div>
     </nav>
   );

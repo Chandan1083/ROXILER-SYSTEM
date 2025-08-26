@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import Categories from "./pages/store/Categories";
 
 // Admin
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -16,8 +17,6 @@ import EditStores from "./pages/admin/EditStores";
 
 // Store
 import StoreDashboard from "./pages/store/StoreDashboard";
-import StoreProducts from "./pages/store/StoreProducts";
-import StoreOrders from "./pages/store/StoreOrders";
 
 // User
 import UserDashboard from "./pages/user/UserDashboard";
@@ -42,11 +41,14 @@ const App = () => {
         <Route path="/admin/edit-products" element={<EditProducts />} />
         <Route path="/admin/edit-stores" element={<EditStores />} />
 
-        {/* Store */}
-        <Route path="/store/dashboard" element={<StoreDashboard />} />
-        <Route path="/store/products" element={<StoreProducts />} />
-        <Route path="/store/orders" element={<StoreOrders />} />
+        {/* Store - only main dashboard route */}
+        <Route path="/store/dashboard/*" element={<StoreDashboard />} />
       </Routes>
+      <Routes>
+      {/* <Route path="/" element={<Home />} /> */}
+      <Route path="/categories" element={<Categories />} />
+    </Routes>
+
     </BrowserRouter>
   );
 };

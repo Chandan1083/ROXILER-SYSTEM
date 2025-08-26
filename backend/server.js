@@ -3,18 +3,16 @@ import express from "express";
 import cors from "cors";
 import bodyParser from "body-parser";
 import authRoutes from "./routes/authRoutes.js";
-
-
 import adminRoutes from "./routes/admin.js";
-app.use("/api/admin", adminRoutes);
 
-const app = express();
+const app = express(); // ✅ initialize first
 
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
 
 // Routes
+app.use("/api/admin", adminRoutes);
 app.use("/api/auth", authRoutes);
 
 app.get("/", (req, res) => {
